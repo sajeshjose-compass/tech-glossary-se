@@ -80,10 +80,21 @@ export function filterGlossaryEntries(query) {
  * @param {Array} entries - Optional array of entries to render (defaults to all entries)
  */
 function renderGlossary(entries = glossaryEntries) {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:82',message:'renderGlossary called',data:{entriesCount:entries.length,entriesType:typeof entries},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+  // #endregion
+  
   const container = document.getElementById('glossary-list');
+  
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:87',message:'Container lookup',data:{containerFound:!!container,containerId:'glossary-list'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+  // #endregion
   
   if (!container) {
     console.error('Glossary container not found');
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:91',message:'Container not found error',data:{documentBodyExists:!!document.body},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+    // #endregion
     return;
   }
 
@@ -113,13 +124,37 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// #region agent log
+fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:117',message:'Script loaded - checking DOM state',data:{documentReadyState:document.readyState,hasGlossaryList:!!document.getElementById('glossary-list'),hasSearchInput:!!document.getElementById('search-input')},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A,B,C,D'})}).catch(()=>{});
+// #endregion
+
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:121',message:'DOMContentLoaded fired',data:{glossaryEntriesCount:glossaryEntries.length},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
+  // #endregion
+  
   // Initial render
-  renderGlossary();
+  try {
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:126',message:'About to call renderGlossary',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+    // #endregion
+    renderGlossary();
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:129',message:'renderGlossary completed',data:{containerExists:!!document.getElementById('glossary-list'),containerInnerHTML:document.getElementById('glossary-list')?.innerHTML?.substring(0,100)},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+    // #endregion
+  } catch (error) {
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:132',message:'Error in renderGlossary',data:{errorMessage:error.message,errorStack:error.stack},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+    // #endregion
+    console.error('Error rendering glossary:', error);
+  }
   
   // Set up search input event listener
   const searchInput = document.getElementById('search-input');
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:139',message:'Search input setup',data:{searchInputFound:!!searchInput},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+  // #endregion
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       const query = e.target.value;
@@ -128,3 +163,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Also try immediate execution if DOM is already loaded
+if (document.readyState === 'loading') {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:150',message:'DOM still loading, waiting for DOMContentLoaded',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
+  // #endregion
+} else {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:153',message:'DOM already loaded, executing immediately',data:{readyState:document.readyState},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
+  // #endregion
+  try {
+    renderGlossary();
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value;
+        const filteredEntries = filterGlossaryEntries(query);
+        renderGlossary(filteredEntries);
+      });
+    }
+  } catch (error) {
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/4e9e9b48-1b70-4834-bc4e-817bd25285bb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'glossary.js:165',message:'Error in immediate execution',data:{errorMessage:error.message,errorStack:error.stack},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+    // #endregion
+    console.error('Error initializing glossary:', error);
+  }
+}
+
+
