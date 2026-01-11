@@ -183,14 +183,14 @@ npm run test:coverage
 
 ### Test Coverage
 
-The test suite covers the `filterTerms()` method with various scenarios:
-- ✅ No filters applied (returns all terms)
-- ✅ Category filtering (e.g., DevOps only)
-- ✅ Search query filtering (term name, definition, fullForm)
-- ✅ Combined category + search filtering
-- ✅ Case-insensitive search
+The test suite covers the `filterGlossaryEntries()` function with 5 unit tests:
+- ✅ Empty query returns all entries
+- ✅ Case-insensitive filtering by term name
+- ✅ Case-insensitive filtering by description content
+- ✅ Case-insensitive filtering by tags
+- ✅ No matches returns empty array
 
-Tests are located in `glossary.test.js`.
+Tests are located in `tests/glossary.test.js`.
 
 ## Manual Testing
 

@@ -1,107 +1,37 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import TechGlossary from '../glossary.js';
+import { describe, it, expect } from 'vitest';
+import { filterGlossaryEntries } from '../glossary.js';
 
-describe('TechGlossary - filterTerms()', () => {
-  let glossary;
-
-  beforeEach(() => {
-    glossary = new TechGlossary();
-    
-    // Mock glossary data for testing
-    glossary.data = {
-      terms: [
-        {
-          id: 'api',
-          term: 'API',
-          fullForm: 'Application Programming Interface',
-          definition: 'A set of protocols for building software applications',
-          category: 'Architecture',
-          relatedTerms: ['REST', 'GraphQL'],
-          examples: ['REST API', 'GraphQL API']
-        },
-        {
-          id: 'ci-cd',
-          term: 'CI/CD',
-          fullForm: 'Continuous Integration/Continuous Deployment',
-          definition: 'Automated software development practices',
-          category: 'DevOps',
-          relatedTerms: ['Jenkins', 'GitHub Actions'],
-          examples: ['Automated testing', 'Automated deployment']
-        },
-        {
-          id: 'docker',
-          term: 'Docker',
-          fullForm: null,
-          definition: 'A platform for developing, shipping, and running applications in containers',
-          category: 'DevOps',
-          relatedTerms: ['Kubernetes', 'Container'],
-          examples: ['Docker Compose', 'Dockerfile']
-        },
-        {
-          id: 'rest',
-          term: 'REST',
-          fullForm: 'Representational State Transfer',
-          definition: 'An architectural style for distributed systems',
-          category: 'Architecture',
-          relatedTerms: ['API', 'HTTP'],
-          examples: ['RESTful API', 'REST endpoints']
-        }
-      ],
-      categories: ['Architecture', 'DevOps', 'Security']
-    };
+describe('filterGlossaryEntries', () => {
+  it('should return all entries when query is empty', () => {
+    const result = filterGlossaryEntries('');
+    expect(result.length).toBeGreaterThan(0);
+    expect(result).toHaveLength(8);
   });
 
-  it('should return all terms when no filters are applied', () => {
-    glossary.currentCategory = 'all';
-    glossary.searchQuery = '';
-
-    const result = glossary.filterTerms();
-
-    expect(result).toHaveLength(4);
-    expect(result.map(t => t.id)).toEqual(['api', 'ci-cd', 'docker', 'rest']);
+  it('should filter entries by term name (case-insensitive)', () => {
+    const result = filterGlossaryEntries('api');
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.some(entry => entry.term === 'API')).toBe(true);
   });
 
-  it('should filter terms by category', () => {
-    glossary.currentCategory = 'DevOps';
-    glossary.searchQuery = '';
-
-    const result = glossary.filterTerms();
-
-    expect(result).toHaveLength(2);
-    expect(result.map(t => t.id)).toEqual(['ci-cd', 'docker']);
-    expect(result.every(term => term.category === 'DevOps')).toBe(true);
+  it('should filter entries by description content (case-insensitive)', () => {
+    const result = filterGlossaryEntries('container');
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.some(entry => 
+      entry.description.toLowerCase().includes('container')
+    )).toBe(true);
   });
 
-  it('should filter terms by search query matching term name', () => {
-    glossary.currentCategory = 'all';
-    glossary.searchQuery = 'docker';
-
-    const result = glossary.filterTerms();
-
-    expect(result).toHaveLength(1);
-    expect(result[0].id).toBe('docker');
+  it('should filter entries by tag (case-insensitive)', () => {
+    const result = filterGlossaryEntries('devops');
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(entry => 
+      entry.tags.some(tag => tag.toLowerCase().includes('devops'))
+    )).toBe(true);
   });
 
-  it('should filter by both category and search query', () => {
-    glossary.currentCategory = 'Architecture';
-    glossary.searchQuery = 'api';
-
-    const result = glossary.filterTerms();
-
-    expect(result).toHaveLength(1);
-    expect(result[0].id).toBe('api');
-    expect(result[0].category).toBe('Architecture');
-  });
-
-  it('should perform case-insensitive search across term, definition, and fullForm', () => {
-    glossary.currentCategory = 'all';
-    glossary.searchQuery = 'continuous'; // searchQuery is stored as lowercase
-
-    const result = glossary.filterTerms();
-
-    expect(result).toHaveLength(1);
-    expect(result[0].id).toBe('ci-cd');
-    expect(result[0].fullForm.toLowerCase()).toContain('continuous');
+  it('should return empty array when no matches found', () => {
+    const result = filterGlossaryEntries('nonexistentterm123');
+    expect(result).toHaveLength(0);
   });
 });
-
